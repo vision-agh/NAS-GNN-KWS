@@ -25,7 +25,11 @@ end okt_ecu;
 
 architecture Behavioral of okt_ecu is
 
-	type state is (idle, req_fall_0, req_fall_1, wait_req_rise, timestamp_overflow_0, timestamp_overflow_1);
+	-- stopped: not monitoring (timestamp held at 0). When monitor is disabled, ECU writes an END event
+	-- (ts = time since last event) and pads the FIFO with PAD events up to a full USB block, so the PC
+	-- can read every captured spike and knows the exact recording length.
+	type state is (stopped, idle, req_fall_0, req_fall_1, wait_req_rise, timestamp_overflow_0, timestamp_overflow_1,
+	               end_ts, end_addr, pad_ts, pad_addr);
 	signal r_okt_ecu_control_state, n_okt_ecu_control_state : state;
 
 	signal r_timestamp, n_timestamp : std_logic_vector(TIMESTAMP_BITS_WIDTH - 1 downto 0);
@@ -54,6 +58,9 @@ architecture Behavioral of okt_ecu is
 	signal ECU_usb_ready         : std_logic;
 	signal ECU_fifo_r_en_end     : std_logic;
 	signal ECU_fifo_r_en_latched : std_logic;
+	signal ECU_usb_rd_holdoff    : integer range 0 to USB_READY_HOLDOFF;
+	-- Number of words written to FIFO modulo USB block (PC always reads whole blocks)
+	signal r_blk_wr_cnt          : integer range 0 to USB_BLOCK_WORDS - 1;
 
 	signal n_command : std_logic_vector(COMMAND_BIT_WIDTH - 1 downto 0);
 
@@ -101,7 +108,7 @@ begin
 	timestamp_pipeline : process(clk, rst_n)
 	begin
 		if rst_n = '0' then
-			r_okt_ecu_control_state <= idle;
+			r_okt_ecu_control_state <= stopped;
 			r_timestamp             <= (others => '0');
 			-- Stage 1: Timestamp registration
 			-- r_timestamp_reg    <= (others => '0');
@@ -128,7 +135,7 @@ begin
 
 	-- input monitor: Stores data in fifo
 	-- MODIFIED: Using pipelined signals to eliminate critical path
-	input_monitor : process(r_okt_ecu_control_state, ecu_req_n, r_timestamp, aer_data, ECU_fifo_full, n_command, r_timestamp_is_ovf, r_timestamp_plus_1)
+	input_monitor : process(r_okt_ecu_control_state, ecu_req_n, r_timestamp, aer_data, ECU_fifo_full, n_command, r_timestamp_is_ovf, r_timestamp_plus_1, r_blk_wr_cnt)
 	begin
 		n_okt_ecu_control_state <= r_okt_ecu_control_state;
 		-- ORIGINAL (combinational path): n_timestamp <= r_timestamp + 1;
@@ -140,10 +147,15 @@ begin
 		ECU_fifo_w_en           <= '0';
 
 		case r_okt_ecu_control_state is
+			when stopped =>
+				n_timestamp <= (others => '0');
+				if (n_command(0) = '1') then
+					n_okt_ecu_control_state <= idle;
+				end if;
+
 			when idle =>
 				if (n_command(0) = '0') then
-					--n_timestamp <= (others => '0');
-					n_okt_ecu_control_state <= idle;
+					n_okt_ecu_control_state <= end_ts;
 
 				elsif (ecu_req_n = '0' and n_command(0) = '1') then
 					n_okt_ecu_control_state <= req_fall_0;
@@ -200,8 +212,57 @@ begin
 					n_timestamp             <= (others => '0');
 					n_okt_ecu_control_state <= idle;
 				end if;
+
+			when end_ts =>
+				if (ECU_fifo_full = '0') then
+					ECU_fifo_w_data         <= r_timestamp;
+					ECU_fifo_w_en           <= '1';
+					n_timestamp             <= (others => '0');
+					n_okt_ecu_control_state <= end_addr;
+				end if;
+
+			when end_addr =>
+				n_timestamp <= (others => '0');
+				if (ECU_fifo_full = '0') then
+					ECU_fifo_w_data         <= ECU_END_ADDR;
+					ECU_fifo_w_en           <= '1';
+					n_okt_ecu_control_state <= pad_ts;
+				end if;
+
+			when pad_ts =>
+				n_timestamp <= (others => '0');
+				if (r_blk_wr_cnt = 0) then
+					n_okt_ecu_control_state <= stopped;
+				elsif (ECU_fifo_full = '0') then
+					ECU_fifo_w_data         <= (others => '0');
+					ECU_fifo_w_en           <= '1';
+					n_okt_ecu_control_state <= pad_addr;
+				end if;
+
+			when pad_addr =>
+				n_timestamp <= (others => '0');
+				if (ECU_fifo_full = '0') then
+					ECU_fifo_w_data         <= ECU_PAD_ADDR;
+					ECU_fifo_w_en           <= '1';
+					n_okt_ecu_control_state <= pad_ts;
+				end if;
 		end case;
 	end process;
+
+	block_write_counter : process(clk, rst_n)
+	begin
+		if rst_n = '0' then
+			r_blk_wr_cnt <= 0;
+		elsif rising_edge(clk) then
+			if ECU_fifo_w_en = '1' and ECU_fifo_full = '0' then
+				if r_blk_wr_cnt = USB_BLOCK_WORDS - 1 then
+					r_blk_wr_cnt <= 0;
+				else
+					r_blk_wr_cnt <= r_blk_wr_cnt + 1;
+				end if;
+			end if;
+		end if;
+	end process block_write_counter;
 
 
 --signals_update : process(clk, rst_n)
@@ -285,6 +346,7 @@ begin
 	begin
 		if rst_n = '0' then
 			ECU_usb_ready         <= '0';
+			ECU_usb_rd_holdoff    <= 0;
 			-- usb_burst             := 0;
 			ECU_fifo_r_en_end     <= '0';
 			ECU_fifo_r_en_latched <= '0';
@@ -307,7 +369,15 @@ begin
 			-- 		ECU_usb_ready <= '0';
 			-- 	end if;
 			-- end if;
-			if ECU_fifo_fill_count > FIFO_ALM_EMPTY_OFFSET then
+			-- fill_count lags the real FIFO state by a few cycles, so after a block read keep ready low
+			-- until it settles; otherwise the next block could start on a stale count and underflow the FIFO.
+			if ECU_fifo_r_en = '1' then
+				ECU_usb_rd_holdoff <= USB_READY_HOLDOFF;
+			elsif ECU_usb_rd_holdoff /= 0 then
+				ECU_usb_rd_holdoff <= ECU_usb_rd_holdoff - 1;
+			end if;
+
+			if ECU_fifo_r_en = '0' and ECU_usb_rd_holdoff = 0 and ECU_fifo_fill_count >= USB_BLOCK_WORDS then
 				ECU_usb_ready <= '1';
 			else
 				ECU_usb_ready <= '0';

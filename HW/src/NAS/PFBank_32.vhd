@@ -61,520 +61,520 @@ architecture PFBank_arq of PFBank_32CH is
 
         not_rst <= not rst;
 
-        --Ideal cutoff: 22000.0000Hz - Real cutoff: 21998.6733Hz - Error: 0.0060%
+        --Ideal cutoff: 2100.0000Hz - Real cutoff: 2099.9037Hz - Error: 0.0046%
         U_BPF_0: spikes_BPF_HQ
         Generic Map (
-            GL             => 8,
-            SAT            => 127
+            GL             => 11,
+            SAT            => 1023
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"5E5C",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"6C16",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(1),
             spike_out_n    => spikes_out(0) 
         );
 
-        --Ideal cutoff: 17551.4596Hz - Real cutoff: 17550.2470Hz - Error: 0.0069%
+        --Ideal cutoff: 1807.2559Hz - Real cutoff: 1807.1542Hz - Error: 0.0056%
         U_BPF_1: spikes_BPF_HQ
         Generic Map (
-            GL             => 8,
-            SAT            => 127
+            GL             => 12,
+            SAT            => 2047
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"70EB",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"7C06",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(3),
             spike_out_n    => spikes_out(2) 
         );
 
-        --Ideal cutoff: 14002.4425Hz - Real cutoff: 14001.8878Hz - Error: 0.0040%
+        --Ideal cutoff: 1555.3208Hz - Real cutoff: 1555.2341Hz - Error: 0.0056%
         U_BPF_2: spikes_BPF_HQ
         Generic Map (
-            GL             => 9,
-            SAT            => 255
+            GL             => 12,
+            SAT            => 2047
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"781E",
+            SPIKES_DIV     => x"6ABC",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(5),
             spike_out_n    => spikes_out(4) 
         );
 
-        --Ideal cutoff: 11171.0593Hz - Real cutoff: 11170.5467Hz - Error: 0.0046%
+        --Ideal cutoff: 1338.5060Hz - Real cutoff: 1338.4325Hz - Error: 0.0055%
         U_BPF_3: spikes_BPF_HQ
         Generic Map (
-            GL             => 9,
-            SAT            => 255
+            GL             => 12,
+            SAT            => 2047
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"5FD4",
+            SPIKES_DIV     => x"5BDB",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(7),
             spike_out_n    => spikes_out(6) 
         );
 
-        --Ideal cutoff: 8912.1998Hz - Real cutoff: 8911.7273Hz - Error: 0.0053%
+        --Ideal cutoff: 1151.9156Hz - Real cutoff: 1151.8735Hz - Error: 0.0037%
         U_BPF_4: spikes_BPF_HQ
         Generic Map (
-            GL             => 9,
-            SAT            => 255
+            GL             => 12,
+            SAT            => 2047
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"72AD",
+            SPIKES_DIV     => x"7694",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(9),
             spike_out_n    => spikes_out(8) 
         );
 
-        --Ideal cutoff: 7110.0961Hz - Real cutoff: 7109.7716Hz - Error: 0.0046%
+        --Ideal cutoff: 991.3363Hz - Real cutoff: 991.2881Hz - Error: 0.0049%
         U_BPF_5: spikes_BPF_HQ
         Generic Map (
-            GL             => 10,
-            SAT            => 511
+            GL             => 12,
+            SAT            => 2047
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"79FC",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"660C",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(11),
             spike_out_n    => spikes_out(10) 
         );
 
-        --Ideal cutoff: 5672.3893Hz - Real cutoff: 5672.0168Hz - Error: 0.0066%
+        --Ideal cutoff: 853.1421Hz - Real cutoff: 853.0906Hz - Error: 0.0060%
         U_BPF_6: spikes_BPF_HQ
         Generic Map (
-            GL             => 10,
-            SAT            => 511
+            GL             => 13,
+            SAT            => 4095
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6151",
+            SPIKES_DIV     => x"7518",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(13),
             spike_out_n    => spikes_out(12) 
         );
 
-        --Ideal cutoff: 4525.3960Hz - Real cutoff: 4525.2280Hz - Error: 0.0037%
+        --Ideal cutoff: 734.2124Hz - Real cutoff: 734.1600Hz - Error: 0.0071%
         U_BPF_7: spikes_BPF_HQ
         Generic Map (
-            GL             => 10,
-            SAT            => 511
+            GL             => 13,
+            SAT            => 4095
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"7476",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"64C5",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(15),
             spike_out_n    => spikes_out(14) 
         );
 
-        --Ideal cutoff: 3610.3321Hz - Real cutoff: 3610.2103Hz - Error: 0.0034%
+        --Ideal cutoff: 631.8617Hz - Real cutoff: 631.8210Hz - Error: 0.0065%
         U_BPF_8: spikes_BPF_HQ
         Generic Map (
-            GL             => 11,
-            SAT            => 1023
+            GL             => 13,
+            SAT            => 4095
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"7BE2",
+            SPIKES_DIV     => x"56B9",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(17),
             spike_out_n    => spikes_out(16) 
         );
 
-        --Ideal cutoff: 2880.2999Hz - Real cutoff: 2880.1769Hz - Error: 0.0043%
+        --Ideal cutoff: 543.7790Hz - Real cutoff: 543.7589Hz - Error: 0.0037%
         U_BPF_9: spikes_BPF_HQ
         Generic Map (
-            GL             => 11,
-            SAT            => 1023
+            GL             => 13,
+            SAT            => 4095
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"62D5",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"6FF4",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(19),
             spike_out_n    => spikes_out(18) 
         );
 
-        --Ideal cutoff: 2297.8849Hz - Real cutoff: 2297.7515Hz - Error: 0.0058%
+        --Ideal cutoff: 467.9751Hz - Real cutoff: 467.9438Hz - Error: 0.0067%
         U_BPF_10: spikes_BPF_HQ
         Generic Map (
-            GL             => 11,
-            SAT            => 1023
+            GL             => 13,
+            SAT            => 4095
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"7645",
+            SPIKES_DIV     => x"6058",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(21),
             spike_out_n    => spikes_out(20) 
         );
 
-        --Ideal cutoff: 1833.2379Hz - Real cutoff: 1833.1659Hz - Error: 0.0039%
+        --Ideal cutoff: 402.7384Hz - Real cutoff: 402.7108Hz - Error: 0.0069%
         U_BPF_11: spikes_BPF_HQ
         Generic Map (
-            GL             => 12,
-            SAT            => 2047
+            GL             => 14,
+            SAT            => 8191
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"7DCF",
+            SPIKES_DIV     => x"6E8D",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(23),
             spike_out_n    => spikes_out(22) 
         );
 
-        --Ideal cutoff: 1462.5455Hz - Real cutoff: 1462.4573Hz - Error: 0.0060%
+        --Ideal cutoff: 346.5959Hz - Real cutoff: 346.5752Hz - Error: 0.0060%
         U_BPF_12: spikes_BPF_HQ
         Generic Map (
-            GL             => 12,
-            SAT            => 2047
+            GL             => 14,
+            SAT            => 8191
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"645E",
+            SPIKES_DIV     => x"5F24",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(25),
             spike_out_n    => spikes_out(24) 
         );
 
-        --Ideal cutoff: 1166.8095Hz - Real cutoff: 1166.7481Hz - Error: 0.0053%
+        --Ideal cutoff: 298.2798Hz - Real cutoff: 298.2611Hz - Error: 0.0063%
         U_BPF_13: spikes_BPF_HQ
         Generic Map (
-            GL             => 12,
-            SAT            => 2047
+            GL             => 14,
+            SAT            => 8191
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"781C",
+            SPIKES_DIV     => x"7AD1",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(27),
             spike_out_n    => spikes_out(26) 
         );
 
-        --Ideal cutoff: 930.8731Hz - Real cutoff: 930.8409Hz - Error: 0.0035%
+        --Ideal cutoff: 256.6990Hz - Real cutoff: 256.6823Hz - Error: 0.0065%
         U_BPF_14: spikes_BPF_HQ
         Generic Map (
-            GL             => 13,
-            SAT            => 4095
+            GL             => 14,
+            SAT            => 8191
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"7FC4",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"69B2",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(29),
             spike_out_n    => spikes_out(28) 
         );
 
-        --Ideal cutoff: 742.6447Hz - Real cutoff: 742.6123Hz - Error: 0.0044%
+        --Ideal cutoff: 220.9146Hz - Real cutoff: 220.9068Hz - Error: 0.0035%
         U_BPF_15: spikes_BPF_HQ
         Generic Map (
-            GL             => 13,
-            SAT            => 4095
+            GL             => 15,
+            SAT            => 16383
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"65EE",
+            SPIKES_DIV     => x"7949",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(31),
             spike_out_n    => spikes_out(30) 
         );
 
-        --Ideal cutoff: 592.4772Hz - Real cutoff: 592.4430Hz - Error: 0.0058%
+        --Ideal cutoff: 190.1187Hz - Real cutoff: 190.1069Hz - Error: 0.0062%
         U_BPF_16: spikes_BPF_HQ
         Generic Map (
-            GL             => 13,
-            SAT            => 4095
+            GL             => 15,
+            SAT            => 16383
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"79FA",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"6860",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(33),
             spike_out_n    => spikes_out(32) 
         );
 
-        --Ideal cutoff: 472.6745Hz - Real cutoff: 472.6491Hz - Error: 0.0054%
+        --Ideal cutoff: 163.6158Hz - Real cutoff: 163.6044Hz - Error: 0.0070%
         U_BPF_17: spikes_BPF_HQ
         Generic Map (
-            GL             => 13,
-            SAT            => 4095
+            GL             => 15,
+            SAT            => 16383
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"6150",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"59D3",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(35),
             spike_out_n    => spikes_out(34) 
         );
 
-        --Ideal cutoff: 377.0967Hz - Real cutoff: 377.0691Hz - Error: 0.0073%
+        --Ideal cutoff: 140.8074Hz - Real cutoff: 140.8015Hz - Error: 0.0042%
         U_BPF_18: spikes_BPF_HQ
         Generic Map (
-            GL             => 14,
-            SAT            => 8191
+            GL             => 15,
+            SAT            => 16383
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6783",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"73F5",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(37),
             spike_out_n    => spikes_out(36) 
         );
 
-        --Ideal cutoff: 300.8453Hz - Real cutoff: 300.8319Hz - Error: 0.0045%
+        --Ideal cutoff: 121.1786Hz - Real cutoff: 121.1695Hz - Error: 0.0075%
         U_BPF_19: spikes_BPF_HQ
         Generic Map (
-            GL             => 14,
-            SAT            => 8191
+            GL             => 15,
+            SAT            => 16383
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"7BE0",
+            SPIKES_DIV     => x"63CA",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(39),
             spike_out_n    => spikes_out(38) 
         );
 
-        --Ideal cutoff: 240.0125Hz - Real cutoff: 239.9958Hz - Error: 0.0070%
+        --Ideal cutoff: 104.2860Hz - Real cutoff: 104.2813Hz - Error: 0.0045%
         U_BPF_20: spikes_BPF_HQ
         Generic Map (
-            GL             => 14,
-            SAT            => 8191
+            GL             => 16,
+            SAT            => 32767
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"62D3",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"7282",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(41),
             spike_out_n    => spikes_out(40) 
         );
 
-        --Ideal cutoff: 191.4804Hz - Real cutoff: 191.4730Hz - Error: 0.0039%
+        --Ideal cutoff: 89.7484Hz - Real cutoff: 89.7423Hz - Error: 0.0068%
         U_BPF_21: spikes_BPF_HQ
         Generic Map (
-            GL             => 15,
-            SAT            => 16383
+            GL             => 16,
+            SAT            => 32767
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6920",
+            SPIKES_DIV     => x"628B",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(43),
             spike_out_n    => spikes_out(42) 
         );
 
-        --Ideal cutoff: 152.7619Hz - Real cutoff: 152.7543Hz - Error: 0.0049%
+        --Ideal cutoff: 77.2373Hz - Real cutoff: 77.2333Hz - Error: 0.0051%
         U_BPF_22: spikes_BPF_HQ
         Generic Map (
-            GL             => 15,
-            SAT            => 16383
+            GL             => 16,
+            SAT            => 32767
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"7DCD",
+            SPIKES_DIV     => x"7F36",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(45),
             spike_out_n    => spikes_out(44) 
         );
 
-        --Ideal cutoff: 121.8724Hz - Real cutoff: 121.8667Hz - Error: 0.0047%
+        --Ideal cutoff: 66.4702Hz - Real cutoff: 66.4663Hz - Error: 0.0060%
         U_BPF_23: spikes_BPF_HQ
         Generic Map (
-            GL             => 15,
-            SAT            => 16383
+            GL             => 16,
+            SAT            => 32767
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"645D",
+            SPIKES_DIV     => x"6D7A",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(47),
             spike_out_n    => spikes_out(46) 
         );
 
-        --Ideal cutoff: 97.2291Hz - Real cutoff: 97.2235Hz - Error: 0.0057%
+        --Ideal cutoff: 57.2042Hz - Real cutoff: 57.2011Hz - Error: 0.0054%
         U_BPF_24: spikes_BPF_HQ
         Generic Map (
-            GL             => 16,
-            SAT            => 32767
+            GL             => 17,
+            SAT            => 65535
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6AC2",
+            SPIKES_DIV     => x"7D9F",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(49),
             spike_out_n    => spikes_out(48) 
         );
 
-        --Ideal cutoff: 77.5687Hz - Real cutoff: 77.5653Hz - Error: 0.0044%
+        --Ideal cutoff: 49.2298Hz - Real cutoff: 49.2272Hz - Error: 0.0053%
         U_BPF_25: spikes_BPF_HQ
         Generic Map (
-            GL             => 16,
-            SAT            => 32767
+            GL             => 17,
+            SAT            => 65535
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"7FC2",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"6C1C",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(51),
             spike_out_n    => spikes_out(50) 
         );
 
-        --Ideal cutoff: 61.8838Hz - Real cutoff: 61.8796Hz - Error: 0.0068%
+        --Ideal cutoff: 42.3671Hz - Real cutoff: 42.3650Hz - Error: 0.0049%
         U_BPF_26: spikes_BPF_HQ
         Generic Map (
-            GL             => 16,
-            SAT            => 32767
+            GL             => 17,
+            SAT            => 65535
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"65EC",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"5D0A",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(53),
             spike_out_n    => spikes_out(52) 
         );
 
-        --Ideal cutoff: 49.3705Hz - Real cutoff: 49.3677Hz - Error: 0.0058%
+        --Ideal cutoff: 36.4610Hz - Real cutoff: 36.4597Hz - Error: 0.0036%
         U_BPF_27: spikes_BPF_HQ
         Generic Map (
             GL             => 17,
@@ -583,17 +583,17 @@ architecture PFBank_arq of PFBank_32CH is
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6C6B",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"781B",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(55),
             spike_out_n    => spikes_out(54) 
         );
 
-        --Ideal cutoff: 39.3875Hz - Real cutoff: 39.3856Hz - Error: 0.0047%
+        --Ideal cutoff: 31.3783Hz - Real cutoff: 31.3762Hz - Error: 0.0066%
         U_BPF_28: spikes_BPF_HQ
         Generic Map (
             GL             => 17,
@@ -602,36 +602,36 @@ architecture PFBank_arq of PFBank_32CH is
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"567F",
+            FREQ_DIV       => x"02",
+            SPIKES_DIV     => x"675C",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(57),
             spike_out_n    => spikes_out(56) 
         );
 
-        --Ideal cutoff: 31.4231Hz - Real cutoff: 31.4212Hz - Error: 0.0059%
+        --Ideal cutoff: 27.0041Hz - Real cutoff: 27.0024Hz - Error: 0.0063%
         U_BPF_29: spikes_BPF_HQ
         Generic Map (
-            GL             => 17,
-            SAT            => 65535
+            GL             => 18,
+            SAT            => 131071
         )
         Port Map (
             CLK            => clock,
             RST            => not_rst,
-            FREQ_DIV       => x"02",
-            SPIKES_DIV     => x"6782",
+            FREQ_DIV       => x"01",
+            SPIKES_DIV     => x"769A",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(59),
             spike_out_n    => spikes_out(58) 
         );
 
-        --Ideal cutoff: 25.0691Hz - Real cutoff: 25.0680Hz - Error: 0.0044%
+        --Ideal cutoff: 23.2397Hz - Real cutoff: 23.2387Hz - Error: 0.0043%
         U_BPF_30: spikes_BPF_HQ
         Generic Map (
             GL             => 18,
@@ -641,9 +641,9 @@ architecture PFBank_arq of PFBank_32CH is
             CLK            => clock,
             RST            => not_rst,
             FREQ_DIV       => x"01",
-            SPIKES_DIV     => x"6E1B",
+            SPIKES_DIV     => x"6612",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(61),
@@ -662,7 +662,7 @@ architecture PFBank_arq of PFBank_32CH is
             FREQ_DIV       => x"01",
             SPIKES_DIV     => x"57D7",
             SPIKES_DIV_FB  => x"7FFF",
-            SPIKES_DIV_OUT => x"0336",
+            SPIKES_DIV_OUT => x"0206",
             spike_in_p     => spikes_in(1),
             spike_in_n     => spikes_in(0),
             spike_out_p    => spikes_out(63),
