@@ -1,0 +1,57 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Nov  5 20:06:45 2026
+# Process ID: 43550
+# Current directory: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl
+# Command line: vivado -source ./build_nas_rec.tcl
+# Log file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl/vivado.log
+# Journal file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl/vivado.jou
+# Running On: PWZubuntu, OS: Linux, CPU Frequency: 2012.015 MHz, CPU Physical cores: 16, Host memory: 32973 MB
+#-----------------------------------------------------------
+start_gui
+source ./build_nas_rec.tcl
+# set repo_root [file normalize [file dirname [info script]]/../..]
+# set proj_name "recording_system"
+# set proj_dir "$repo_root/HW/vivado/rec"
+# file mkdir $proj_dir
+# cd $proj_dir
+# create_project -force $proj_name $proj_dir -part xc7a200tfbg484-1
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/1.0/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158_es:part0:1.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/es/1.0/board.xml as part xcvh1582-vsva3697-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk120_es:part0:1.2 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk120/es/1.2/board.xml as part xcvp1202-vsva2785-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk120_es_revb:part0:1.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk120_revb/es/1.0/board.xml as part xcvp1202-vsva2785-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk180_es:part0:1.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk180/es/1.0/board.xml as part xcvp1802-lsvc4072-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670:part0:2.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670/2.0/board.xml as part xczu67dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at /tools/Xilinx/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2022.2/data/ip'.
+# set_property board_part opalkelly.com:xem7310-a200:part0:1.0 [current_project]
+WARNING: [Board 49-151] The current board 'opalkelly.com::xem7310-a200:1.0' is from a local repo. The vivado install has a corresponding board with version greater than or equal to the local repo board. Please use boards from vivado install to avoid any upgrade/migrate issues
+# add_files $repo_root/HW/src/NAS
+# add_files $repo_root/HW/src/REC
+# add_files $repo_root/HW/ip/ok/clk_wiz_for_rec/clk_wiz_0.xci
+WARNING: [Vivado 12-13650] The IP file '/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/clk_wiz_for_rec/clk_wiz_0.xci' has been moved from its original location, as a result the outputs for this IP will now be generated in '/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/clk_wiz_for_rec'. Alternatively a copy of the IP can be imported into the project using one of the 'import_ip' or 'import_files' commands.
+# set all_ips [get_ips]
+# if {$all_ips ne ""} {
+#     upgrade_ip $all_ips
+#     reset_target all $all_ips
+#     generate_target all $all_ips
+# }
+WARNING: [Coretcl 2-1042] No IP was identified for upgrade.
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'clk_wiz_0'...
+# add_files -fileset constrs_1 $repo_root/HW/const/rec_constr.xdc
+# update_compile_order -fileset sources_1
+# puts "Project successfully created in: $proj_dir"
+Project successfully created in: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/rec
+update_compile_order -fileset sources_1
+exit
+INFO: [Common 17-206] Exiting Vivado at Thu Nov  5 20:08:02 2026...

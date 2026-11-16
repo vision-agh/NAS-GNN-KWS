@@ -72,86 +72,12 @@ module lif #(
             f3 <= f2;
             p3 <= p2;
             
-            out_valid <= v3 && calc_fire;
+            out_valid <= v3;
             out_t     <= t3;
             out_f     <= f3;
             out_p     <= p3;
         end
     end
-
-    // ----------------------------------------------------------------------
-    // LIF Mathematics
-    // ----------------------------------------------------------------------
-    logic [T_WIDTH-1:0] last_time;
-    logic [31:0]        last_pot;
-    logic [T_WIDTH-1:0] delta_t;
-    logic [31:0]        decay;
-    logic [31:0]        pot_decayed;
-    logic [31:0]        pot_integrated;
-    logic [31:0]        th_local;
-    logic               fire_comb;
-    logic [31:0]        pot_next_comb;
-
-    assign th_local = nas_pkg::thresholds[f2];
-
-    always_comb begin
-        last_time = mem_dout_a[DATA_WIDTH-1:32];
-        last_pot  = mem_dout_a[31:0];
-
-        if (v3 && (f3 == f2)) begin
-            last_time = t3;
-            last_pot  = mem_din_b[31:0];
-        end
-
-        delta_t = t2 - last_time;
-        decay   = delta_t >> DECAY_SHIFT;
-
-        if (last_pot > decay)
-            pot_decayed = last_pot - decay;
-        else
-            pot_decayed = 0;
-
-        pot_integrated = pot_decayed + WEIGHT;
-
-        if (pot_integrated >= th_local) begin
-            fire_comb     = 1'b1;
-            pot_next_comb = 32'd0;
-        end else begin
-            fire_comb     = 1'b0;
-            pot_next_comb = pot_integrated;
-        end
-    end
-
-    always_ff @(posedge clk) begin
-        if (rst) begin
-            calc_pot_result <= 0;
-            calc_fire       <= 0;
-        end else if (v2) begin
-            calc_pot_result <= pot_next_comb;
-            calc_fire       <= fire_comb;
-        end
-    end
-
-    assign mem_we_b  = v3;
-    assign mem_din_b = {t3, calc_pot_result};
-
-    memory #(
-        .AWIDTH   (ADDR_WIDTH),
-        .DWIDTH   (DATA_WIDTH),
-        .RAM_TYPE ("block")
-    ) ctx_mem (
-        .clk      (clk),
-        .mem_ena  (v1),
-        .wea      (1'b0),
-        .addra    (f1[ADDR_WIDTH-1:0]),
-        .dina     ('0),
-        .douta    (mem_dout_a),
-        .mem_enb  (v3),
-        .web      (1'b1),
-        .addrb    (f3[ADDR_WIDTH-1:0]),
-        .dinb     (mem_din_b),
-        .doutb    ()
-    );
 
     // ----------------------------------------------------------------------
     // Last Time Tracking per Window

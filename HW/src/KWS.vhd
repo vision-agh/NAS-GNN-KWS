@@ -13,7 +13,7 @@ entity KWS is
         WEIGHT      : integer := 32;
         DECAY_SHIFT : integer := 8;
         PRECISION_GEN  : integer := 8 ;
-        CLS_NUM : integer := 11
+        CLS_NUM : integer := 5
     );
     Port (
         clock_200    : in std_logic;

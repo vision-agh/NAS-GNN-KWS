@@ -1,0 +1,157 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Nov  5 20:08:10 2026
+# Process ID: 44383
+# Current directory: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl
+# Command line: vivado -source ./build_kws_sys.tcl
+# Log file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl/vivado.log
+# Journal file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/tcl/vivado.jou
+# Running On: PWZubuntu, OS: Linux, CPU Frequency: 400.000 MHz, CPU Physical cores: 16, Host memory: 32973 MB
+#-----------------------------------------------------------
+start_gui
+source ./build_kws_sys.tcl
+update_compile_order -fileset sources_1
+launch_simulation
+launch_simulation
+update_compile_order -fileset sources_1
+launch_simulation
+source kws_ut.tcl
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+close_sim
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci] -sync -no_script -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci]
+catch { config_ip_cache -export [get_ips -all fifo_generator_0] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci]
+launch_runs fifo_generator_0_synth_1 -jobs 12
+wait_on_run fifo_generator_0_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_0/fifo_generator_0.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci] -sync -no_script -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci]
+catch { config_ip_cache -export [get_ips -all fifo_generator_ok] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci]
+launch_runs fifo_generator_ok_synth_1 -jobs 12
+wait_on_run fifo_generator_ok_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/fifo_generator_ok/fifo_generator_ok.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+launch_simulation
+source kws_ut.tcl
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+close_sim
+launch_simulation
+source kws_ut.tcl
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+relaunch_sim
+run 100 ms
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+close_sim
+launch_simulation
+source kws_ut.tcl
+run 100 ms
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+close_sim
+launch_simulation
+source kws_ut.tcl
+relaunch_sim
+run 100 ms
+relaunch_sim
+run 100 ms
+update_compile_order -fileset sources_1
+close_sim
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci] -sync -no_script -force -quiet
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci] -sync -no_script -force -quiet
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci] -sync -no_script -force -quiet
+reset_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci]
+export_ip_user_files -of_objects  [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci] -sync -no_script -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci]
+catch { config_ip_cache -export [get_ips -all dist_mem_gen_0] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci]
+launch_runs dist_mem_gen_0_synth_1 -jobs 12
+wait_on_run dist_mem_gen_0_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_0/dist_mem_gen_0.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci]
+catch { config_ip_cache -export [get_ips -all dist_mem_gen_2] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci]
+launch_runs dist_mem_gen_2_synth_1 -jobs 12
+wait_on_run dist_mem_gen_2_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_2/dist_mem_gen_2.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci]
+catch { config_ip_cache -export [get_ips -all dist_mem_gen_3] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci]
+launch_runs dist_mem_gen_3_synth_1 -jobs 12
+wait_on_run dist_mem_gen_3_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_3/dist_mem_gen_3.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+generate_target all [get_files  /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci]
+catch { config_ip_cache -export [get_ips -all dist_mem_gen_1] }
+export_ip_user_files -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci]
+launch_runs dist_mem_gen_1_synth_1 -jobs 12
+wait_on_run dist_mem_gen_1_synth_1
+export_simulation -of_objects [get_files /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/ip/ok/dist_mem_gen_1/dist_mem_gen_1.xci] -directory /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/sim_scripts -ip_user_files_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files -ipstatic_source_dir /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/modelsim} {questa=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/questa} {xcelium=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/xcelium} {vcs=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/vcs} {riviera=/home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/kws/kws_system.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+launch_simulation
+source kws_ut.tcl
+relaunch_sim
+run 100 ms

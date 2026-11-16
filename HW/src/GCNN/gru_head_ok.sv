@@ -4,7 +4,6 @@ import nas_pkg::*;
 
 module gru_head_ok #(
     parameter int PRECISION            = 8,
-    parameter int CLS_NUM              = 11,
     parameter int HEAD_DIM             = 72,
     parameter string INIT_PATH         = "/home/pwz/Repo/NEW_IMPL/NAS-GNN-KWS/HW/mem/head.mem"
 )(
@@ -27,10 +26,10 @@ module gru_head_ok #(
     // logic [PRECISION-1:0]  zp_o [5:0] = {167,108,129,121,115,129};
     // localparam HIDDEN_IN_ZERO_POINT = 127;
 
-    logic [31:0]     multiplier [5:0] = {4225537,3952810,21661794,27436744,15035120,2833466};
-    logic [PRECISION-1:0]  zp_w [5:0] = {177,137,134,137,134,132};
-    logic [PRECISION-1:0]  zp_o [5:0] = {168,114,123,122,121,123};
-    localparam HIDDEN_IN_ZERO_POINT = 128;
+    logic [31:0]     multiplier [5:0] = {2797064,3757781,15477780,19978872,15129641,2600001};
+    logic [PRECISION-1:0]  zp_w [5:0] = {132,138,131,132,117,113};
+    logic [PRECISION-1:0]  zp_o [5:0] = {160,142,140,125,125,140};
+    localparam HIDDEN_IN_ZERO_POINT = 127;
 
 
     initial begin
@@ -483,10 +482,10 @@ module gru_head_ok #(
     hammard_ok #(
         .DIM                ( HEAD_DIM  ),
         .PRECISION          ( PRECISION ),
-        .MULTIPLIER         ( 18837578  ), //Scale r_hn (32 bit): 27429516
+        .MULTIPLIER         ( 22103668  ), //Scale r_hn (32 bit): 22103668
         .ZERO_POINT_IN_1    ( 0         ), //Output sigmoid r zero point: 0
-        .ZERO_POINT_IN_2    ( 123       ), //Output linear zero point: 129
-        .ZERO_POINT_OUT     ( 138       )  //Output r_hn zero point: 120
+        .ZERO_POINT_IN_2    ( 140       ), //Output linear zero point: 140
+        .ZERO_POINT_OUT     ( 134       )  //Output r_hn zero point: 134
     ) mul_r_hn (
         .clk            ( clk                ),
         .reset          ( reset              ),
@@ -500,10 +499,10 @@ module gru_head_ok #(
     hammard_ok #(
         .DIM                ( HEAD_DIM  ),
         .PRECISION          ( PRECISION ),
-        .MULTIPLIER         ( 17180734  ), //Scale z_h (32 bit): 17009640
+        .MULTIPLIER         ( 16909322  ), //Scale z_h (32 bit): 16909322
         .ZERO_POINT_IN_1    ( 0         ), //Output sigmoid z zero point: 0
-        .ZERO_POINT_IN_2    ( 128       ), //Hidden zero point: 127
-        .ZERO_POINT_OUT     ( 126       )  //Output z_h zero point: 127
+        .ZERO_POINT_IN_2    ( 127       ), //Hidden zero point: 127
+        .ZERO_POINT_OUT     ( 126       )  //Output z_h zero point: 126
     ) mul_z_h_old (
         .clk            ( clk                   ),
         .reset          ( reset                 ),
@@ -517,10 +516,10 @@ module gru_head_ok #(
     hammard_ok #(
         .DIM                ( HEAD_DIM  ),
         .PRECISION          ( PRECISION ),
-        .MULTIPLIER         ( 16909320  ), //Scale z_n (32 bit): 16909320
+        .MULTIPLIER         ( 16876372  ), //Scale z_n (32 bit): 16876372
         .ZERO_POINT_IN_1    ( 127       ), //Output tanh n zero point: 127
         .ZERO_POINT_IN_2    ( 0         ), //Output sigmoid z zero point: 0
-        .ZERO_POINT_OUT     ( 127       )  //Output z_n zero point: 127
+        .ZERO_POINT_OUT     ( 128       )  //Output z_n zero point: 128
     ) mul_diff_z_n (
         .clk            ( clk                    ),
         .reset          ( reset                  ),
@@ -534,11 +533,11 @@ module gru_head_ok #(
     add_vectors_rescale_ok #(
         .DIM                ( HEAD_DIM   ),
         .PRECISION          ( PRECISION  ),
-        .MULTIPLIER_IN_1    ( 33'd4210540544 ), //Scale new_h_zh (32 bit): 4252892928
-        .MULTIPLIER_IN_2    ( 33'd4189961984 ), //Scale new_h_zn (32 bit): 4248036096
-        .ZERO_POINT_IN_1    ( 126        ), //Output z_h zero point: 127
-        .ZERO_POINT_IN_2    ( 127        ), //Output z_n zero point: 127
-        .ZERO_POINT_OUT     ( 128        )  //Hidden zero point: 127
+        .MULTIPLIER_IN_1    ( 33'd4278124288 ), //Scale new_h_zh (32 bit): 4278124288
+        .MULTIPLIER_IN_2    ( 33'd4228646144 ), //Scale new_h_zn (32 bit): 4228646144
+        .ZERO_POINT_IN_1    ( 126        ), //Output z_h zero point: 126
+        .ZERO_POINT_IN_2    ( 128        ), //Output z_n zero point: 128
+        .ZERO_POINT_OUT     ( 127        )  //Hidden zero point: 127
     ) add_zn_zh (
         .clk                    ( clk ),
         .reset                  ( reset ),

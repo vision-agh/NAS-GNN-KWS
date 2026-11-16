@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Sep 26 22:11:41 2026
+# Process ID: 13846
+# Current directory: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW
+# Command line: vivado
+# Log file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado.log
+# Journal file: /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado.jou
+# Running On: PWZubuntu, OS: Linux, CPU Frequency: 1923.161 MHz, CPU Physical cores: 16, Host memory: 32973 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/pwz/Repo/VoiceNAS/NAS-GNN-KWS/HW/vivado/rec/recording_system.xpr
+update_compile_order -fileset sources_1
+pwd
+cd tcl
+pwd
+source ./run_nas_rec.tcl
+reset_run synth_1
+launch_runs impl_1 -jobs 12
+wait_on_run impl_1
+reset_run synth_1
+launch_simulation
+source ./run_nas_rec.tcl
