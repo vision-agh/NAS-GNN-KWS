@@ -25,17 +25,17 @@ def move_to_device(batch, dev):
 
 # Prepare dataset
 files = glob.glob(
-    f"{Path.home()}/Datasets/NAS_GSC/dataset_aedat_w_delays_parallel_32ch/stop/cd85758f_nohash_2.wav*"
+    f"/media/pwz/KINGSTON/NAS-KWS/datasets-spike/gsc_v2_voice_spike/left/0bfec55f_nohash_0.wav*"
 )
 # cfg = build_config(model_cfg_path="configs/kws.yaml")
 
-cfg = OmegaConf.load('runs/kws/20260216_225818_job12650489_task3_x1002c3s2b0n0/config.yaml')
+cfg = OmegaConf.load('/home/pwz/Repo/Praga/SW/NAS-GNN-KWS/SW/less_spikes_voice_freq/CHECKPOINTS/config.yaml')
 OmegaConf.resolve(cfg)
 ds = SpikingDS(files, cfg)
 
 # Prepare model
-model = KWS(cfg).to('cuda')
-ckpt = torch.load('runs/kws/20260216_225818_job12650489_task3_x1002c3s2b0n0/checkpoints/best_model_calibration.pth')
+model = KWS(cfg)
+ckpt = torch.load('/home/pwz/Repo/Praga/SW/NAS-GNN-KWS/SW/less_spikes_voice_freq/CHECKPOINTS/best_model_calibration.pth', map_location=torch.device('cpu'))
 model.load_state_dict(ckpt)
 model.eval()
 
@@ -43,8 +43,8 @@ model.eval()
 model.quantize()
 
 # Create output directory for debug outputs
-path_debug = 'runs/kws/20260216_225818_job12650489_task3_x1002c3s2b0n0/debug_outputs/'
-path_parameters = 'runs/kws/20260216_225818_job12650489_task3_x1002c3s2b0n0/parameters/'
+path_debug = '/home/pwz/Repo/Praga/SW/NAS-GNN-KWS/SW/less_spikes_voice_freq/debug_outputs/'
+path_parameters = '/home/pwz/Repo/Praga/SW/NAS-GNN-KWS/SW/less_spikes_voice_freq/parameters/'
 os.makedirs(path_debug, exist_ok=True)
 os.makedirs(path_parameters, exist_ok=True)
 
@@ -58,10 +58,9 @@ model.rnn.gru.get_parameters(path_parameters + 'rnn')
 model.cls.get_parameters(path_parameters + 'cls.txt')
 model.conf.get_parameters(path_parameters + 'conf.txt')
 
-
 for data in ds:
     data['batch'] = torch.zeros(data['x'].shape[0], dtype=torch.long)
-    data = move_to_device(data, 'cuda')
+    data = move_to_device(data, 'cpu')
 
     gen_input_events(data['pos_original'], data['polarity_feature'], cfg, path_debug + 'input_events.txt')
     gen_input_events(data['pos_filtered'], data['x'][:, -1], cfg, path_debug + 'filtered_events.txt')

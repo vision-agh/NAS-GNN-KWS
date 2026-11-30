@@ -9,9 +9,18 @@ from dataset.utils.detective_active_range import detect_active_range
 from dataset.utils.nas_loader import nas_loader
 
 
+# WORDS_COMM = [
+#     "yes", "no", "up", "down", "left",
+#     "right", "on", "off", "stop", "go", "unknown"
+# ]
+
+# WORDS_COMM = [
+#     "up", "down", "left", "right", "backward",
+#     "forward", "one", "two", "three", "four", "unknown"
+# ]
+
 WORDS_COMM = [
-    "yes", "no", "up", "down", "left",
-    "right", "on", "off", "stop", "go", "unknown"
+    "up", "down", "left", "right", "unknown"
 ]
 
 WORDS_ALL = [
@@ -126,7 +135,7 @@ class SpikingDS(Dataset):
         
     def generate_kws_vectors(self, pos, end_time, cls):
         T = int(round(pos[:, 0].max().item() / self.cfg.dataset.bin_width)) + 1
-        cls_vec = torch.ones(T, dtype=torch.float32) * (35 if self.cfg.dataset.version == 'all' else 10)  # unknown class
+        cls_vec = torch.ones(T, dtype=torch.float32) * (35 if self.cfg.dataset.version == 'all' else 5)
         conf_vec = torch.zeros(T, dtype=torch.float32)
 
         if end_time is not None:
